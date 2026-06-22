@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز سنتر العزيز - الأستاذ صبحي عبدالعزيز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+  :root{
+    --cream: #F7F3EA;
+    --cream-2: #EFE8D8;
+    --ink: #2B2A26;
+    --ink-soft: #5A5750;
+    --olive: #3B5D42;
+    --olive-deep: #294530;
+    --olive-light: #E7EEE3;
+    --gold: #B8893E;
+    --gold-light: #F3E6CC;
+    --line: #DCD3BC;
+    --white: #FFFDF8;
+    --danger: #9C3B3B;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+  }
+
+  .bg-pattern{
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, var(--cream-2) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, var(--olive-light) 0%, transparent 40%);
+    z-index: -1;
+  }
+
+  .wrap{
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .avatar{
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    margin-bottom: 14px;
+    box-shadow: 0 0 0 4px var(--white);
+  }
+
+  header{
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .badge{
+    display:inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: var(--gold-light);
+    font-size: 12px;
+    padding: 4px 16px;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  h1{
+    font-family: 'Markazi Text', serif;
+    font-weight: 700;
+    font-size: 42px;
+    margin: 0 0 6px;
+    color: var(--olive-deep);
+    line-height: 1.2;
+  }
+
+  header p{
+    margin:0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .ornament{
+    width: 90px;
+    height: 14px;
+    margin: 16px auto 0;
+    opacity: 0.55;
+  }
+
+  .card{
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 22px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  .card::before{
+    content:'';
+    position:absolute;
+    top:14px; bottom:14px; right:0;
+    width: 4px;
+    background: var(--olive);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .section-title{
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--olive-deep);
+    margin: 0 0 14px;
+    display:flex;
+    align-items:center;
+    gap: 8px;
+  }
+
+  .section-title .num{
+    width: 24px; height:24px;
+    background: var(--olive);
+    color: var(--white);
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 13px;
+    flex-shrink:0;
+  }
+
+  label.field-label{
+    display:block;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .field{ margin-bottom: 16px; }
+  .field:last-child{ margin-bottom: 0; }
+
+  input[type="text"], input[type="tel"], select{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    text-align: right;
+    direction: rtl;
+    transition: border-color .15s, background .15s;
+  }
+
+  input::placeholder{ color: #A8A395; }
+
+  input:focus, select:focus{
+    outline:none;
+    border-color: var(--olive);
+    background: var(--white);
+  }
+
+  select{
+    appearance:none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%235A5750' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    padding-left: 36px;
+    cursor: pointer;
+  }
+
+  .schedule-box{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--olive-light);
+    border: 1px solid var(--olive);
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--olive-deep);
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .schedule-box .schedule-icon{
+    font-size: 18px;
+    flex-shrink:0;
+  }
+
+  .first-lesson-box{
+    margin-top: 12px;
+    background: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .first-lesson-title{
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--olive-deep);
+    margin-bottom: 10px;
+  }
+
+  .first-lesson-details{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .first-lesson-item{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 130px;
+    background: var(--white);
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--gold);
+  }
+
+  .first-lesson-label{
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .first-lesson-value{
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .subjects-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .subject-card{
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 12px;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    gap: 6px;
+    cursor:pointer;
+    background: var(--cream);
+    transition: all .15s;
+    user-select: none;
+    text-align:center;
+  }
+
+  .subject-card .icon{
+    font-size: 22px;
+    line-height:1;
+  }
+
+  .subject-card .label{
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .subject-card.active{
+    background: var(--olive-light);
+    border-color: var(--olive);
+  }
+
+  .subject-card.active .label{ color: var(--olive-deep); }
+
+  .summary-box{
+    background: var(--olive-deep);
+    border-radius: 16px;
+    padding: 20px 22px;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .summary-row{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    font-size: 14px;
+    color: #D8E3D6;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .summary-row span:last-child{
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .total-row{
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .total-row .label{
+    font-size: 15px;
+    color: #D8E3D6;
+  }
+
+  .total-row .value{
+    font-family: 'Markazi Text', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold-light);
+  }
+
+  .total-row .value sub{
+    font-size: 16px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+  }
+
+  .price-hint{
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: -6px 0 18px;
+  }
+
+  .confirm-btn{
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+    transition: background .15s, transform .1s;
+  }
+
+  .confirm-btn:hover{ background: #A37835; }
+  .confirm-btn:active{ transform: scale(0.98); }
+
+  .confirm-btn svg{ width: 20px; height:20px; flex-shrink:0; }
+
+  .error-msg{
+    display:none;
+    background: #F7E6E6;
+    color: var(--danger);
+    border: 1px solid #E3BFBF;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    text-align:center;
+    margin-top: 14px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  footer .phone{
+    color: var(--olive-deep);
+    font-weight: 500;
+    direction: ltr;
+    display:inline-block;
+  }
+
+  @media (max-width: 380px){
+    h1{ font-size: 34px; }
+    .card{ padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<div class="wrap">
+
+  <header>
+    <img src="apple-touch-icon.png" alt="الأستاذ صبحي عبدالعزيز" class="avatar">
+    <span class="badge">سنتر تعليمي متخصص</span>
+    <h1>سنتر العزيز</h1>
+    <p>الأستاذ صبحي عبدالعزيز &middot; معلم اللغة العربية</p>
+    <svg class="ornament" viewBox="0 0 90 14" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="7" x2="32" y2="7" stroke="#3B5D42" stroke-width="1.5"/>
+      <circle cx="45" cy="7" r="4" fill="none" stroke="#B8893E" stroke-width="1.5"/>
+      <line x1="58" y1="7" x2="90" y2="7" stroke="#3B5D42" stroke-width="1.5"/>
+    </svg>
+  </header>
+
+  <div class="card">
+    <div class="section-title"><span class="num">1</span> بيانات الطالب</div>
+    <div class="field">
+      <label class="field-label">اسم الطالب</label>
+      <input type="text" id="studentName" placeholder="اكتب اسم الطالب بالكامل">
+    </div>
+    <div class="field">
+      <label class="field-label">رقم تليفون ولي الأمر</label>
+      <input type="tel" id="phone" placeholder="01xxxxxxxxx">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="num">2</span> الصف الدراسي</div>
+    <div class="field">
+      <select id="gradeSelect">
+        <optgroup label="المرحلة الابتدائية">
+          <option value="الصف الأول الابتدائي">الصف الأول الابتدائي</option>
+          <option value="الصف الثاني الابتدائي">الصف الثاني الابتدائي</option>
+          <option value="الصف الثالث الابتدائي">الصف الثالث الابتدائي</option>
+          <option value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</option>
+          <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+          <option value="الصف السادس الابتدائي">الصف السادس الابتدائي</option>
+        </optgroup>
+        <optgroup label="المرحلة الإعدادية">
+          <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+          <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+          <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="field" id="trackField" style="display:none;">
+      <label class="field-label">نوع التعليم</label>
+      <select id="trackSelect">
+        <option value="عام">عام</option>
+        <option value="أزهر">أزهر</option>
+      </select>
+    </div>
+    <div class="schedule-box" id="scheduleBox" style="display:none;">
+      <span class="schedule-icon">🕒</span>
+      <span id="scheduleText"></span>
+    </div>
+    <div class="first-lesson-box" id="firstLessonBox" style="display:none;">
+      <div class="first-lesson-title">🎓 موعد أول حصة هذا العام</div>
+      <div class="first-lesson-details">
+        <div class="first-lesson-item">
+          <span class="first-lesson-label">📅 التاريخ</span>
+          <span class="first-lesson-value" id="firstLessonDate"></span>
+        </div>
+        <div class="first-lesson-item">
+          <span class="first-lesson-label">🕒 الوقت</span>
+          <span class="first-lesson-value" id="firstLessonTime"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title"><span class="num">3</span> اختر المواد</div>
+    <div class="subjects-grid" id="subjectsGrid"></div>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-row">
+      <span>عدد المواد المختارة</span>
+      <span id="countOut">0</span>
+    </div>
+    <div class="total-row">
+      <span class="label">السعر الإجمالي</span>
+      <span class="value"><span id="priceOut">0</span><sub> ج.م</sub></span>
+    </div>
+  </div>
+
+  <button class="confirm-btn" id="confirmBtn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.1 8.94 8.94 0 0 0 3.1 12.05c0 1.57.41 3.1 1.19 4.46L3 21l4.6-1.21a8.93 8.93 0 0 0 4.45 1.13h.01a8.94 8.94 0 0 0 8.94-8.94 8.86 8.86 0 0 0-3.4-5.66Zm-5.55 13.75h-.01a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.81.74.75-2.73-.18-.28a7.42 7.42 0 0 1-1.14-3.95 7.46 7.46 0 0 1 7.45-7.45c1.99 0 3.86.78 5.27 2.18a7.4 7.4 0 0 1 2.18 5.27 7.46 7.46 0 0 1-7.46 7.42Zm4.09-5.58c-.22-.11-1.32-.65-1.52-.73-.21-.08-.36-.11-.5.11-.15.22-.58.73-.71.88-.13.15-.26.16-.49.05-.22-.11-.94-.35-1.79-1.11-.66-.59-1.11-1.32-1.24-1.54-.13-.22-.01-.34.1-.46.11-.11.24-.28.36-.42.11-.14.15-.24.23-.4.07-.15.04-.29-.04-.4-.08-.11-.55-1.32-.75-1.8-.2-.46-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.19.86 2.34 1 2.5.13.16 1.74 2.66 4.21 3.62 2.47.97 2.47.65 2.92.6.45-.04 1.32-.54 1.5-1.06.19-.52.19-.97.13-1.06-.05-.1-.21-.16-.43-.27Z"/></svg>
+    تأكيد الحجز وإرسال عبر واتساب
+  </button>
+
+  <div class="error-msg" id="errorMsg"></div>
+
+  <footer>
+    للتواصل المباشر: <span class="phone">01060919862</span>
+  </footer>
+
+</div>
+
+<script>
+  // ===== جدول المواعيد =====
+  // بيانات كل صف: أول يوم + موعد أول حصة + الجدول الأسبوعي الكامل
+  const primarySchedule = {
+    'الصف الأول الابتدائي': {
+      firstDay: 'السبت 2026/08/01',
+      firstTime: '11:00 ص – 12:00 م',
+      full: 'السبت، الأحد، الثلاثاء: 11:00 ص – 12:00 م | الجمعة: 10:30 ص – 11:30 ص'
+    },
+    'الصف الثاني الابتدائي': {
+      firstDay: 'السبت 2026/08/01',
+      firstTime: '12:05 م – 1:05 م',
+      full: 'السبت، الأحد، الثلاثاء: 12:05 م – 1:05 م | الجمعة: 11:35 ص – 12:35 م'
+    },
+    'الصف الثالث الابتدائي': {
+      firstDay: 'السبت 2026/08/01',
+      firstTime: '1:10 م – 2:10 م',
+      full: 'السبت، الأحد، الثلاثاء: 1:10 م – 2:10 م | الجمعة: 3:00 م – 4:00 م'
+    },
+    'الصف الرابع الابتدائي': {
+      firstDay: 'السبت 2026/08/01',
+      firstTime: '2:15 م – 3:15 م',
+      full: 'السبت، الأربعاء (عربي)، الأحد، الثلاثاء (دراسات): 2:15 م – 3:15 م | الاثنين (علوم): 10:00 ص – 11:00 ص | الجمعة (رياضيات): 4:05 م – 5:05 م'
+    },
+    'الصف الخامس الابتدائي': {
+      firstDay: 'السبت 2026/08/01',
+      firstTime: '3:20 م – 4:20 م',
+      full: 'السبت، الأربعاء (عربي)، الأحد، الثلاثاء (دراسات): 3:20 م – 4:20 م | الخميس (علوم): 10:00 ص – 11:00 ص | الجمعة (رياضيات): 5:10 م – 6:10 م'
+    },
+    'الصف السادس الابتدائي': {
+      firstDay: 'السبت 2026/08/01',
+      firstTime: '4:25 م – 5:25 م',
+      full: 'السبت، الأربعاء (عربي)، الأحد، الثلاثاء (دراسات): 4:25 م – 5:25 م | الخميس (علوم): 5:25 م – 6:25 م | الجمعة (رياضيات): 6:15 م – 7:15 م'
+    }
+  };
+
+  // مواعيد الإعدادي: مفتاح = "الصف|النوع"
+  const prepSchedule = {
+    'الصف الأول الإعدادي|عام':   { firstDay: 'الاثنين 2026/08/03', firstTime: '11:00 ص – 12:00 م', full: 'الاثنين، الخميس: 11:00 ص – 12:00 م' },
+    'الصف الثاني الإعدادي|عام':  { firstDay: 'الاثنين 2026/08/03', firstTime: '12:05 م – 1:05 م', full: 'الاثنين، الخميس: 12:05 م – 1:05 م' },
+    'الصف الثالث الإعدادي|عام':  { firstDay: 'الاثنين 2026/08/03', firstTime: '1:10 م – 2:10 م', full: 'الاثنين، الخميس: 1:10 م – 2:10 م' },
+    'الصف الأول الإعدادي|أزهر':  { firstDay: 'الاثنين 2026/08/03', firstTime: '2:15 م – 3:15 م', full: 'الاثنين، الخميس: 2:15 م – 3:15 م' },
+    'الصف الثاني الإعدادي|أزهر': { firstDay: 'الاثنين 2026/08/03', firstTime: '3:20 م – 4:20 م', full: 'الاثنين، الخميس: 3:20 م – 4:20 م' },
+    'الصف الثالث الإعدادي|أزهر': { firstDay: 'الاثنين 2026/08/03', firstTime: '4:25 م – 5:25 م', full: 'الاثنين، الخميس: 4:25 م – 5:25 م' }
+  };
+
+  const prepGrades = ['الصف الأول الإعدادي', 'الصف الثاني الإعدادي', 'الصف الثالث الإعدادي'];
+
+  const gradeSelect = document.getElementById('gradeSelect');
+  const trackField = document.getElementById('trackField');
+  const trackSelect = document.getElementById('trackSelect');
+  const scheduleBox = document.getElementById('scheduleBox');
+  const scheduleText = document.getElementById('scheduleText');
+
+  function isPrep(grade) {
+    return prepGrades.includes(grade);
+  }
+
+  function updateScheduleDisplay() {
+    const grade = gradeSelect.value;
+    let data;
+
+    if (isPrep(grade)) {
+      trackField.style.display = 'block';
+      const track = trackSelect.value;
+      data = prepSchedule[grade + '|' + track];
+    } else {
+      trackField.style.display = 'none';
+      data = primarySchedule[grade];
+    }
+
+    if (data) {
+      // الجدول الأسبوعي الثابت كما هو
+      scheduleText.textContent = data.full;
+      scheduleBox.style.display = 'flex';
+
+      // خانة أول حصة
+      document.getElementById('firstLessonDate').textContent = data.firstDay;
+      document.getElementById('firstLessonTime').textContent = data.firstTime;
+      document.getElementById('firstLessonBox').style.display = 'block';
+    }
+  }
+
+  gradeSelect.addEventListener('change', updateScheduleDisplay);
+  trackSelect.addEventListener('change', updateScheduleDisplay);
+  updateScheduleDisplay(); // عرض الموعد الافتراضي عند تحميل الصفحة
+
+  // ===== باقي منطق الفورم =====
+  const subjects = [
+    { id: 'arabic', name: 'اللغة العربية', icon: '📖' },
+    { id: 'science', name: 'العلوم', icon: '🧪' },
+    { id: 'social', name: 'الدراسات', icon: '🗺️' },
+    { id: 'math', name: 'الرياضيات', icon: '✏️' }
+  ];
+
+  const priceTable = { 0: 0, 1: 100, 2: 200, 3: 250, 4: 300 };
+  const WHATSAPP_NUMBER = '201060919862'; // كود مصر 20 + الرقم بدون الصفر الأول
+
+  let selected = new Set();
+
+  const grid = document.getElementById('subjectsGrid');
+  subjects.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'subject-card';
+    card.dataset.id = s.id;
+    card.dataset.name = s.name;
+    card.innerHTML = `<span class="icon">${s.icon}</span><span class="label">${s.name}</span>`;
+    card.addEventListener('click', () => {
+      if (selected.has(s.id)) selected.delete(s.id);
+      else selected.add(s.id);
+      render();
+    });
+    grid.appendChild(card);
+  });
+
+  function render() {
+    document.querySelectorAll('.subject-card').forEach(card => {
+      card.classList.toggle('active', selected.has(card.dataset.id));
+    });
+    const count = selected.size;
+    document.getElementById('countOut').textContent = count;
+    document.getElementById('priceOut').textContent = priceTable[count].toLocaleString('ar-EG');
+  }
+  render();
+
+  document.getElementById('confirmBtn').addEventListener('click', () => {
+    const name = document.getElementById('studentName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const grade = gradeSelect.value;
+    const errorMsg = document.getElementById('errorMsg');
+
+    if (!name || !phone || selected.size === 0) {
+      errorMsg.textContent = 'من فضلك اكمل اسم الطالب، رقم التليفون، واختر مادة واحدة على الأقل';
+      errorMsg.style.display = 'block';
+      return;
+    }
+    errorMsg.style.display = 'none';
+
+    const count = selected.size;
+    const price = priceTable[count];
+    const subjectNames = subjects
+      .filter(s => selected.has(s.id))
+      .map(s => s.name)
+      .join('، ');
+
+    // تحديد الموعد المناسب ونوع التعليم (لو إعدادي)
+    let gradeLine = `الصف الدراسي: ${grade}`;
+    let data;
+    if (isPrep(grade)) {
+      const track = trackSelect.value;
+      gradeLine += ` (${track})`;
+      data = prepSchedule[grade + '|' + track];
+    } else {
+      data = primarySchedule[grade];
+    }
+
+    const message =
+      `حجز جديد - سنتر العزيز\n` +
+      `اسم الطالب: ${name}\n` +
+      `رقم ولي الأمر: ${phone}\n` +
+      `${gradeLine}\n` +
+      `📅 أول حصة: ${data.firstDay} | الوقت: ${data.firstTime}\n` +
+      `الجدول الأسبوعي: ${data.full}\n` +
+      `المواد: ${subjectNames}\n` +
+      `عدد المواد: ${count}\n` +
+      `السعر الإجمالي: ${price} جنيه`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
