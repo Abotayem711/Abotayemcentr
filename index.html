@@ -25,378 +25,65 @@
     --white: #FFFDF8;
     --danger: #9C3B3B;
   }
-
   *{ box-sizing: border-box; }
-
-  body{
-    margin:0;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Tajawal', sans-serif;
-    min-height: 100vh;
-  }
-
-  .bg-pattern{
-    position: fixed;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 20% 20%, var(--cream-2) 0%, transparent 45%),
-      radial-gradient(circle at 85% 75%, var(--olive-light) 0%, transparent 40%);
-    z-index: -1;
-  }
-
-  .wrap{
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 28px 20px 60px;
-  }
-
-  .avatar{
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--gold);
-    margin-bottom: 14px;
-    box-shadow: 0 0 0 4px var(--white);
-  }
-
-  header{
-    text-align: center;
-    margin-bottom: 28px;
-  }
-
-  .badge{
-    display:inline-block;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    background: var(--gold-light);
-    font-size: 12px;
-    padding: 4px 16px;
-    border-radius: 30px;
-    letter-spacing: 0.5px;
-    margin-bottom: 14px;
-  }
-
-  h1{
-    font-family: 'Markazi Text', serif;
-    font-weight: 700;
-    font-size: 42px;
-    margin: 0 0 6px;
-    color: var(--olive-deep);
-    line-height: 1.2;
-  }
-
-  header p{
-    margin:0;
-    color: var(--ink-soft);
-    font-size: 15px;
-  }
-
-  .ornament{
-    width: 90px;
-    height: 14px;
-    margin: 16px auto 0;
-    opacity: 0.55;
-  }
-
-  .card{
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 26px 22px;
-    margin-bottom: 18px;
-    position: relative;
-  }
-
-  .card::before{
-    content:'';
-    position:absolute;
-    top:14px; bottom:14px; right:0;
-    width: 4px;
-    background: var(--olive);
-    border-radius: 4px 0 0 4px;
-  }
-
-  .section-title{
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--olive-deep);
-    margin: 0 0 14px;
-    display:flex;
-    align-items:center;
-    gap: 8px;
-  }
-
-  .section-title .num{
-    width: 24px; height:24px;
-    background: var(--olive);
-    color: var(--white);
-    border-radius: 50%;
-    display:flex; align-items:center; justify-content:center;
-    font-size: 13px;
-    flex-shrink:0;
-  }
-
-  label.field-label{
-    display:block;
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-bottom: 6px;
-    font-weight: 500;
-  }
-
+  body{ margin:0; background: var(--cream); color: var(--ink); font-family: 'Tajawal', sans-serif; min-height: 100vh; }
+  .bg-pattern{ position: fixed; inset: 0; background-image: radial-gradient(circle at 20% 20%, var(--cream-2) 0%, transparent 45%), radial-gradient(circle at 85% 75%, var(--olive-light) 0%, transparent 40%); z-index: -1; }
+  .wrap{ max-width: 560px; margin: 0 auto; padding: 28px 20px 60px; }
+  .avatar{ width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); margin-bottom: 14px; box-shadow: 0 0 0 4px var(--white); }
+  header{ text-align: center; margin-bottom: 28px; }
+  .badge{ display:inline-block; border: 1px solid var(--gold); color: var(--gold); background: var(--gold-light); font-size: 12px; padding: 4px 16px; border-radius: 30px; letter-spacing: 0.5px; margin-bottom: 14px; }
+  h1{ font-family: 'Markazi Text', serif; font-weight: 700; font-size: 42px; margin: 0 0 6px; color: var(--olive-deep); line-height: 1.2; }
+  header p{ margin:0; color: var(--ink-soft); font-size: 15px; }
+  .ornament{ width: 90px; height: 14px; margin: 16px auto 0; opacity: 0.55; }
+  .card{ background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; margin-bottom: 18px; position: relative; }
+  .card::before{ content:''; position:absolute; top:14px; bottom:14px; right:0; width: 4px; background: var(--olive); border-radius: 4px 0 0 4px; }
+  .section-title{ font-size: 15px; font-weight: 700; color: var(--olive-deep); margin: 0 0 14px; display:flex; align-items:center; gap: 8px; }
+  .section-title .num{ width: 24px; height:24px; background: var(--olive); color: var(--white); border-radius: 50%; display:flex; align-items:center; justify-content:center; font-size: 13px; flex-shrink:0; }
+  label.field-label{ display:block; font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; font-weight: 500; }
   .field{ margin-bottom: 16px; }
   .field:last-child{ margin-bottom: 0; }
-
-  input[type="text"], input[type="tel"], select{
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Tajawal', sans-serif;
-    font-size: 15px;
-    text-align: right;
-    direction: rtl;
-    transition: border-color .15s, background .15s;
-  }
-
+  input[type="text"], input[type="tel"], select{ width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); font-family: 'Tajawal', sans-serif; font-size: 15px; text-align: right; direction: rtl; transition: border-color .15s, background .15s; }
   input::placeholder{ color: #A8A395; }
-
-  input:focus, select:focus{
-    outline:none;
-    border-color: var(--olive);
-    background: var(--white);
-  }
-
-  select{
-    appearance:none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%235A5750' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>");
-    background-repeat: no-repeat;
-    background-position: left 14px center;
-    padding-left: 36px;
-    cursor: pointer;
-  }
-
-  .schedule-box{
-    display:flex;
-    align-items:center;
-    gap: 10px;
-    background: var(--olive-light);
-    border: 1px solid var(--olive);
-    border-radius: 12px;
-    padding: 13px 16px;
-    margin-top: 4px;
-    font-size: 14px;
-    color: var(--olive-deep);
-    font-weight: 500;
-    line-height: 1.7;
-  }
-
-  .schedule-box .schedule-icon{
-    font-size: 18px;
-    flex-shrink:0;
-  }
-
-  .first-lesson-box{
-    margin-top: 12px;
-    background: var(--gold-light);
-    border: 1.5px solid var(--gold);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-
-  .first-lesson-title{
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--olive-deep);
-    margin-bottom: 10px;
-  }
-
-  .first-lesson-details{
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .first-lesson-item{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    flex: 1;
-    min-width: 130px;
-    background: var(--white);
-    border-radius: 8px;
-    padding: 10px 12px;
-    border: 1px solid var(--gold);
-  }
-
-  .first-lesson-label{
-    font-size: 12px;
-    color: var(--ink-soft);
-  }
-
-  .first-lesson-value{
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--gold);
-  }
-
-  .subjects-grid{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .subject-card{
-    border: 1.5px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 12px;
-    display:flex;
-    flex-direction: column;
-    align-items:center;
-    gap: 6px;
-    cursor:pointer;
-    background: var(--cream);
-    transition: all .15s;
-    user-select: none;
-    text-align:center;
-  }
-
-  .subject-card .icon{
-    font-size: 22px;
-    line-height:1;
-  }
-
-  .subject-card .label{
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .subject-card.active{
-    background: var(--olive-light);
-    border-color: var(--olive);
-  }
-
+  input:focus, select:focus{ outline:none; border-color: var(--olive); background: var(--white); }
+  select{ appearance:none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' stroke='%235A5750' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: left 14px center; padding-left: 36px; cursor: pointer; }
+  .schedule-box{ display:flex; align-items:flex-start; gap: 10px; background: var(--olive-light); border: 1px solid var(--olive); border-radius: 12px; padding: 13px 16px; margin-top: 4px; font-size: 14px; color: var(--olive-deep); font-weight: 500; line-height: 1.9; }
+  .schedule-box .schedule-icon{ font-size: 18px; flex-shrink:0; margin-top: 2px; }
+  .schedule-days{ display: flex; flex-direction: column; gap: 2px; }
+  .schedule-day-row{ display: flex; gap: 6px; align-items: baseline; }
+  .day-name{ font-weight: 700; min-width: 55px; }
+  .day-subject{ color: var(--olive); font-size: 13px; }
+  .day-time{ color: var(--ink-soft); font-size: 13px; direction: ltr; }
+  .first-lesson-box{ margin-top: 12px; background: var(--gold-light); border: 1.5px solid var(--gold); border-radius: 12px; padding: 14px 16px; }
+  .first-lesson-title{ font-size: 14px; font-weight: 700; color: var(--olive-deep); margin-bottom: 10px; }
+  .first-lesson-details{ display: flex; gap: 12px; flex-wrap: wrap; }
+  .first-lesson-item{ display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 130px; background: var(--white); border-radius: 8px; padding: 10px 12px; border: 1px solid var(--gold); }
+  .first-lesson-label{ font-size: 12px; color: var(--ink-soft); }
+  .first-lesson-value{ font-size: 15px; font-weight: 700; color: var(--gold); }
+  .subjects-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .subject-card{ border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 12px; display:flex; flex-direction: column; align-items:center; gap: 6px; cursor:pointer; background: var(--cream); transition: all .15s; user-select: none; text-align:center; }
+  .subject-card .icon{ font-size: 22px; line-height:1; }
+  .subject-card .label{ font-size: 14px; font-weight: 500; color: var(--ink); }
+  .subject-card.active{ background: var(--olive-light); border-color: var(--olive); }
   .subject-card.active .label{ color: var(--olive-deep); }
-
-  .summary-box{
-    background: var(--olive-deep);
-    border-radius: 16px;
-    padding: 20px 22px;
-    color: var(--white);
-    margin-bottom: 18px;
-  }
-
-  .summary-row{
-    display:flex;
-    justify-content: space-between;
-    align-items:center;
-    font-size: 14px;
-    color: #D8E3D6;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.15);
-  }
-
-  .summary-row span:last-child{
-    color: var(--white);
-    font-weight: 500;
-  }
-
-  .total-row{
-    display:flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-
-  .total-row .label{
-    font-size: 15px;
-    color: #D8E3D6;
-  }
-
-  .total-row .value{
-    font-family: 'Markazi Text', serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--gold-light);
-  }
-
-  .total-row .value sub{
-    font-size: 16px;
-    font-family: 'Tajawal', sans-serif;
-    font-weight: 400;
-  }
-
-  .price-hint{
-    font-size: 12px;
-    color: var(--ink-soft);
-    text-align: center;
-    margin: -6px 0 18px;
-  }
-
-  .confirm-btn{
-    width: 100%;
-    padding: 16px;
-    background: var(--gold);
-    color: var(--white);
-    border: none;
-    border-radius: 14px;
-    font-size: 17px;
-    font-weight: 700;
-    font-family: 'Tajawal', sans-serif;
-    cursor: pointer;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap: 10px;
-    transition: background .15s, transform .1s;
-  }
-
+  .summary-box{ background: var(--olive-deep); border-radius: 16px; padding: 20px 22px; color: var(--white); margin-bottom: 18px; }
+  .summary-row{ display:flex; justify-content: space-between; align-items:center; font-size: 14px; color: #D8E3D6; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .summary-row span:last-child{ color: var(--white); font-weight: 500; }
+  .total-row{ display:flex; justify-content: space-between; align-items: baseline; }
+  .total-row .label{ font-size: 15px; color: #D8E3D6; }
+  .total-row .value{ font-family: 'Markazi Text', serif; font-size: 36px; font-weight: 700; color: var(--gold-light); }
+  .total-row .value sub{ font-size: 16px; font-family: 'Tajawal', sans-serif; font-weight: 400; }
+  .confirm-btn{ width: 100%; padding: 16px; background: var(--gold); color: var(--white); border: none; border-radius: 14px; font-size: 17px; font-weight: 700; font-family: 'Tajawal', sans-serif; cursor: pointer; display:flex; align-items:center; justify-content:center; gap: 10px; transition: background .15s, transform .1s; }
   .confirm-btn:hover{ background: #A37835; }
   .confirm-btn:active{ transform: scale(0.98); }
-
   .confirm-btn svg{ width: 20px; height:20px; flex-shrink:0; }
-
-  .error-msg{
-    display:none;
-    background: #F7E6E6;
-    color: var(--danger);
-    border: 1px solid #E3BFBF;
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 13px;
-    text-align:center;
-    margin-top: 14px;
-  }
-
-  footer{
-    text-align:center;
-    margin-top: 30px;
-    font-size: 12px;
-    color: var(--ink-soft);
-  }
-
-  footer .phone{
-    color: var(--olive-deep);
-    font-weight: 500;
-    direction: ltr;
-    display:inline-block;
-  }
-
-  @media (max-width: 380px){
-    h1{ font-size: 34px; }
-    .card{ padding: 20px 16px; }
-  }
+  .error-msg{ display:none; background: #F7E6E6; color: var(--danger); border: 1px solid #E3BFBF; border-radius: 10px; padding: 12px 14px; font-size: 13px; text-align:center; margin-top: 14px; }
+  footer{ text-align:center; margin-top: 30px; font-size: 12px; color: var(--ink-soft); }
+  footer .phone{ color: var(--olive-deep); font-weight: 500; direction: ltr; display:inline-block; }
+  @media (max-width: 380px){ h1{ font-size: 34px; } .card{ padding: 20px 16px; } }
 </style>
 </head>
 <body>
-
 <div class="bg-pattern"></div>
-
 <div class="wrap">
 
   <header>
@@ -451,7 +138,7 @@
     </div>
     <div class="schedule-box" id="scheduleBox" style="display:none;">
       <span class="schedule-icon">🕒</span>
-      <span id="scheduleText"></span>
+      <div class="schedule-days" id="scheduleDays"></div>
     </div>
     <div class="first-lesson-box" id="firstLessonBox" style="display:none;">
       <div class="first-lesson-title">🎓 موعد أول حصة هذا العام</div>
@@ -498,176 +185,250 @@
 </div>
 
 <script>
-  // ===== جدول المواعيد =====
-  // بيانات كل صف: أول يوم + موعد أول حصة + الجدول الأسبوعي الكامل
-  const primarySchedule = {
-    'الصف الأول الابتدائي': {
-      firstDay: 'السبت 2026/08/01',
-      firstTime: '11:00 ص – 12:00 م',
-      full: 'السبت، الأحد، الثلاثاء: 11:00 ص – 12:00 م | الجمعة: 10:30 ص – 11:30 ص'
-    },
-    'الصف الثاني الابتدائي': {
-      firstDay: 'السبت 2026/08/01',
-      firstTime: '12:05 م – 1:05 م',
-      full: 'السبت، الأحد، الثلاثاء: 12:05 م – 1:05 م | الجمعة: 11:35 ص – 12:35 م'
-    },
-    'الصف الثالث الابتدائي': {
-      firstDay: 'السبت 2026/08/01',
-      firstTime: '1:10 م – 2:10 م',
-      full: 'السبت، الأحد، الثلاثاء: 1:10 م – 2:10 م | الجمعة: 3:00 م – 4:00 م'
-    },
-    'الصف الرابع الابتدائي': {
-      firstDay: 'السبت 2026/08/01',
-      firstTime: '2:15 م – 3:15 م',
-      full: 'السبت، الأربعاء (عربي)، الأحد، الثلاثاء (دراسات): 2:15 م – 3:15 م | الاثنين (علوم): 10:00 ص – 11:00 ص | الجمعة (رياضيات): 4:05 م – 5:05 م'
-    },
-    'الصف الخامس الابتدائي': {
-      firstDay: 'السبت 2026/08/01',
-      firstTime: '3:20 م – 4:20 م',
-      full: 'السبت، الأربعاء (عربي)، الأحد، الثلاثاء (دراسات): 3:20 م – 4:20 م | الخميس (علوم): 10:00 ص – 11:00 ص | الجمعة (رياضيات): 5:10 م – 6:10 م'
-    },
-    'الصف السادس الابتدائي': {
-      firstDay: 'السبت 2026/08/01',
-      firstTime: '4:25 م – 5:25 م',
-      full: 'السبت، الأربعاء (عربي)، الأحد، الثلاثاء (دراسات): 4:25 م – 5:25 م | الخميس (علوم): 5:25 م – 6:25 م | الجمعة (رياضيات): 6:15 م – 7:15 م'
-    }
-  };
+// ===== جدول المواعيد - مأخوذ حرفياً من شيتات Excel ماعدا النظرة العامة =====
 
-  // مواعيد الإعدادي: مفتاح = "الصف|النوع"
-  const prepSchedule = {
-    'الصف الأول الإعدادي|عام':   { firstDay: 'الاثنين 2026/08/03', firstTime: '11:00 ص – 12:00 م', full: 'الاثنين، الخميس: 11:00 ص – 12:00 م' },
-    'الصف الثاني الإعدادي|عام':  { firstDay: 'الاثنين 2026/08/03', firstTime: '12:05 م – 1:05 م', full: 'الاثنين، الخميس: 12:05 م – 1:05 م' },
-    'الصف الثالث الإعدادي|عام':  { firstDay: 'الاثنين 2026/08/03', firstTime: '1:10 م – 2:10 م', full: 'الاثنين، الخميس: 1:10 م – 2:10 م' },
-    'الصف الأول الإعدادي|أزهر':  { firstDay: 'الاثنين 2026/08/03', firstTime: '2:15 م – 3:15 م', full: 'الاثنين، الخميس: 2:15 م – 3:15 م' },
-    'الصف الثاني الإعدادي|أزهر': { firstDay: 'الاثنين 2026/08/03', firstTime: '3:20 م – 4:20 م', full: 'الاثنين، الخميس: 3:20 م – 4:20 م' },
-    'الصف الثالث الإعدادي|أزهر': { firstDay: 'الاثنين 2026/08/03', firstTime: '4:25 م – 5:25 م', full: 'الاثنين، الخميس: 4:25 م – 5:25 م' }
-  };
-
-  const prepGrades = ['الصف الأول الإعدادي', 'الصف الثاني الإعدادي', 'الصف الثالث الإعدادي'];
-
-  const gradeSelect = document.getElementById('gradeSelect');
-  const trackField = document.getElementById('trackField');
-  const trackSelect = document.getElementById('trackSelect');
-  const scheduleBox = document.getElementById('scheduleBox');
-  const scheduleText = document.getElementById('scheduleText');
-
-  function isPrep(grade) {
-    return prepGrades.includes(grade);
+const schedules = {
+  'الصف الأول الابتدائي': {
+    firstDay: 'السبت 2026/08/01',
+    firstTime: '4:25 PM - 5:25 PM',
+    days: [
+      { day: 'السبت',   time: '4:25 PM - 5:25 PM',   subject: 'عربي' },
+      { day: 'الأحد',   time: '4:25 PM - 5:25 PM',   subject: 'رياضيات' },
+      { day: 'الثلاثاء',time: '4:25 PM - 5:25 PM',   subject: 'رياضيات' },
+      { day: 'الجمعة', time: '10:30 AM - 11:30 AM',  subject: 'عربي' }
+    ]
+  },
+  'الصف الثاني الابتدائي': {
+    firstDay: 'السبت 2026/08/01',
+    firstTime: '12:05 PM - 1:05 PM',
+    days: [
+      { day: 'السبت',   time: '12:05 PM - 1:05 PM',  subject: 'عربي' },
+      { day: 'الأحد',   time: '3:20 PM - 4:20 PM',   subject: 'رياضيات' },
+      { day: 'الثلاثاء',time: '12:05 PM - 1:05 PM',  subject: 'رياضيات' },
+      { day: 'الجمعة', time: '11:35 AM - 12:35 PM',  subject: 'عربي' }
+    ]
+  },
+  'الصف الثالث الابتدائي': {
+    firstDay: 'السبت 2026/08/01',
+    firstTime: '1:10 PM - 2:10 PM',
+    days: [
+      { day: 'السبت',   time: '1:10 PM - 2:10 PM',   subject: 'عربي' },
+      { day: 'الأحد',   time: '1:10 PM - 2:10 PM',   subject: 'رياضيات' },
+      { day: 'الثلاثاء',time: '1:10 PM - 2:10 PM',   subject: 'رياضيات' },
+      { day: 'الجمعة', time: '5:10 PM - 6:10 PM',    subject: 'عربي' }
+    ]
+  },
+  'الصف الرابع الابتدائي': {
+    firstDay: 'السبت 2026/08/01',
+    firstTime: '2:15 PM - 3:15 PM',
+    days: [
+      { day: 'السبت',   time: '2:15 PM - 3:15 PM',   subject: 'عربي' },
+      { day: 'الأحد',   time: '2:15 PM - 3:15 PM',   subject: 'دراسات' },
+      { day: 'الاثنين', time: '10:00 AM - 11:00 AM',  subject: 'علوم' },
+      { day: 'الثلاثاء',time: '2:15 PM - 3:15 PM',   subject: 'دراسات' },
+      { day: 'الأربعاء',time: '2:15 PM - 3:15 PM',   subject: 'عربي' },
+      { day: 'الجمعة', time: '4:05 PM - 5:05 PM',    subject: 'رياضيات' }
+    ]
+  },
+  'الصف الخامس الابتدائي': {
+    firstDay: 'السبت 2026/08/01',
+    firstTime: '3:20 PM - 4:20 PM',
+    days: [
+      { day: 'السبت',   time: '3:20 PM - 4:20 PM',   subject: 'عربي' },
+      { day: 'الأحد',   time: '12:05 PM - 1:05 PM',  subject: 'دراسات' },
+      { day: 'الثلاثاء',time: '3:20 PM - 4:20 PM',   subject: 'دراسات' },
+      { day: 'الأربعاء',time: '4:25 PM - 5:25 PM',   subject: 'عربي' },
+      { day: 'الخميس', time: '10:00 AM - 11:00 AM',  subject: 'علوم' },
+      { day: 'الجمعة', time: '3:00 PM - 4:00 PM',    subject: 'رياضيات' }
+    ]
+  },
+  'الصف السادس الابتدائي': {
+    firstDay: 'السبت 2026/08/01',
+    firstTime: '4:25 PM - 5:25 PM',
+    days: [
+      { day: 'السبت',   time: '11:00 PM - 12:00 PM', subject: 'عربي' },
+      { day: 'الأحد',   time: '11:00 PM - 12:00 PM', subject: 'دراسات' },
+      { day: 'الثلاثاء',time: '4:25 PM - 5:25 PM',   subject: 'دراسات' },
+      { day: 'الأربعاء',time: '3:20 PM - 4:20 PM',   subject: 'عربي' },
+      { day: 'الخميس', time: '3:20 PM - 4:20 PM',    subject: 'علوم' },
+      { day: 'الجمعة', time: '6:15 PM - 7:15 PM',    subject: 'رياضيات' }
+    ]
+  },
+  'الصف الأول الإعدادي|عام': {
+    firstDay: 'الاثنين 2026/08/03',
+    firstTime: '11:00 AM - 12:00 PM',
+    days: [
+      { day: 'الاثنين', time: '11:00 AM - 12:00 PM', subject: 'عربي' },
+      { day: 'الخميس', time: '11:00 AM - 12:00 PM',  subject: 'عربي' }
+    ]
+  },
+  'الصف الثاني الإعدادي|عام': {
+    firstDay: 'الاثنين 2026/08/03',
+    firstTime: '12:05 PM - 1:05 PM',
+    days: [
+      { day: 'الاثنين', time: '12:05 PM - 1:05 PM',  subject: 'عربي' },
+      { day: 'الخميس', time: '12:05 PM - 1:05 PM',   subject: 'عربي' }
+    ]
+  },
+  'الصف الثالث الإعدادي|عام': {
+    firstDay: 'الاثنين 2026/08/03',
+    firstTime: '1:10 PM - 2:10 PM',
+    days: [
+      { day: 'الاثنين', time: '1:10 PM - 2:10 PM',   subject: 'عربي' },
+      { day: 'الخميس', time: '1:10 PM - 2:10 PM',    subject: 'عربي' }
+    ]
+  },
+  'الصف الأول الإعدادي|أزهر': {
+    firstDay: 'الاثنين 2026/08/03',
+    firstTime: '2:15 PM - 3:15 PM',
+    days: [
+      { day: 'الاثنين', time: '2:15 PM - 3:15 PM',   subject: 'عربي' },
+      { day: 'الخميس', time: '2:15 PM - 3:15 PM',    subject: 'عربي' }
+    ]
+  },
+  'الصف الثاني الإعدادي|أزهر': {
+    firstDay: 'الاثنين 2026/08/03',
+    firstTime: '3:20 PM - 4:20 PM',
+    days: [
+      { day: 'الاثنين', time: '3:20 PM - 4:20 PM',   subject: 'عربي' },
+      { day: 'الخميس', time: '5:25 PM - 6:26 PM',    subject: 'عربي' }
+    ]
+  },
+  'الصف الثالث الإعدادي|أزهر': {
+    firstDay: 'الاثنين 2026/08/03',
+    firstTime: '4:25 PM - 5:25 PM',
+    days: [
+      { day: 'الاثنين', time: '4:25 PM - 5:25 PM',   subject: 'عربي' },
+      { day: 'الخميس', time: '4:25 PM - 5:25 PM',    subject: 'عربي' }
+    ]
   }
+};
 
-  function updateScheduleDisplay() {
-    const grade = gradeSelect.value;
-    let data;
+const prepGrades = ['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي'];
+const gradeSelect  = document.getElementById('gradeSelect');
+const trackField   = document.getElementById('trackField');
+const trackSelect  = document.getElementById('trackSelect');
 
-    if (isPrep(grade)) {
-      trackField.style.display = 'block';
-      const track = trackSelect.value;
-      data = prepSchedule[grade + '|' + track];
-    } else {
-      trackField.style.display = 'none';
-      data = primarySchedule[grade];
-    }
+function isPrep(grade){ return prepGrades.includes(grade); }
 
-    if (data) {
-      // الجدول الأسبوعي الثابت كما هو
-      scheduleText.textContent = data.full;
-      scheduleBox.style.display = 'flex';
+function getKey(){
+  const grade = gradeSelect.value;
+  return isPrep(grade) ? grade + '|' + trackSelect.value : grade;
+}
 
-      // خانة أول حصة
-      document.getElementById('firstLessonDate').textContent = data.firstDay;
-      document.getElementById('firstLessonTime').textContent = data.firstTime;
-      document.getElementById('firstLessonBox').style.display = 'block';
-    }
-  }
+function updateScheduleDisplay(){
+  const grade = gradeSelect.value;
+  isPrep(grade) ? trackField.style.display='block' : trackField.style.display='none';
 
-  gradeSelect.addEventListener('change', updateScheduleDisplay);
-  trackSelect.addEventListener('change', updateScheduleDisplay);
-  updateScheduleDisplay(); // عرض الموعد الافتراضي عند تحميل الصفحة
+  const data = schedules[getKey()];
+  if(!data) return;
 
-  // ===== باقي منطق الفورم =====
-  const subjects = [
-    { id: 'arabic', name: 'اللغة العربية', icon: '📖' },
-    { id: 'science', name: 'العلوم', icon: '🧪' },
-    { id: 'social', name: 'الدراسات', icon: '🗺️' },
-    { id: 'math', name: 'الرياضيات', icon: '✏️' }
-  ];
+  // عرض الأيام
+  const daysEl = document.getElementById('scheduleDays');
+  daysEl.innerHTML = data.days.map(d =>
+    `<div class="schedule-day-row">
+       <span class="day-name">${d.day}</span>
+       <span class="day-subject">(${d.subject})</span>
+       <span class="day-time">${d.time}</span>
+     </div>`
+  ).join('');
+  document.getElementById('scheduleBox').style.display = 'flex';
 
-  const priceTable = { 0: 0, 1: 100, 2: 200, 3: 250, 4: 300 };
-  const WHATSAPP_NUMBER = '201060919862'; // كود مصر 20 + الرقم بدون الصفر الأول
+  // أول حصة
+  document.getElementById('firstLessonDate').textContent = data.firstDay;
+  document.getElementById('firstLessonTime').textContent = data.firstTime;
+  document.getElementById('firstLessonBox').style.display = 'block';
 
-  let selected = new Set();
+  updateSubjects();
+}
 
+gradeSelect.addEventListener('change', updateScheduleDisplay);
+trackSelect.addEventListener('change', updateScheduleDisplay);
+
+// ===== المواد =====
+const allSubjects = [
+  { id:'arabic',  name:'اللغة العربية', icon:'📖' },
+  { id:'math',    name:'الرياضيات',     icon:'✏️' },
+  { id:'science', name:'العلوم',         icon:'🧪' },
+  { id:'social',  name:'الدراسات',      icon:'🗺️' }
+];
+
+function getSubjectsForGrade(grade){
+  if(isPrep(grade)) return [allSubjects[0]];
+  if(['الصف الأول الابتدائي','الصف الثاني الابتدائي','الصف الثالث الابتدائي'].includes(grade))
+    return [allSubjects[0], allSubjects[1]];
+  return allSubjects;
+}
+
+const priceTable = {0:0, 1:100, 2:200, 3:250, 4:300};
+const WHATSAPP_NUMBER = '201060919862';
+let selected = new Set();
+let currentSubjects = [];
+
+function updateSubjects(){
+  currentSubjects = getSubjectsForGrade(gradeSelect.value);
+  selected.clear();
   const grid = document.getElementById('subjectsGrid');
-  subjects.forEach(s => {
+  grid.innerHTML = '';
+  currentSubjects.forEach(s => {
     const card = document.createElement('div');
     card.className = 'subject-card';
     card.dataset.id = s.id;
-    card.dataset.name = s.name;
     card.innerHTML = `<span class="icon">${s.icon}</span><span class="label">${s.name}</span>`;
     card.addEventListener('click', () => {
-      if (selected.has(s.id)) selected.delete(s.id);
-      else selected.add(s.id);
-      render();
+      selected.has(s.id) ? selected.delete(s.id) : selected.add(s.id);
+      document.querySelectorAll('.subject-card').forEach(c => c.classList.toggle('active', selected.has(c.dataset.id)));
+      renderSummary();
     });
     grid.appendChild(card);
   });
+  renderSummary();
+}
 
-  function render() {
-    document.querySelectorAll('.subject-card').forEach(card => {
-      card.classList.toggle('active', selected.has(card.dataset.id));
-    });
-    const count = selected.size;
-    document.getElementById('countOut').textContent = count;
-    document.getElementById('priceOut').textContent = priceTable[count].toLocaleString('ar-EG');
+function renderSummary(){
+  const count = selected.size;
+  document.getElementById('countOut').textContent = count;
+  document.getElementById('priceOut').textContent = (priceTable[count]||0).toLocaleString('ar-EG');
+}
+
+// تهيئة
+updateScheduleDisplay();
+
+document.getElementById('confirmBtn').addEventListener('click', () => {
+  const name  = document.getElementById('studentName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const errorMsg = document.getElementById('errorMsg');
+
+  if(!name || !phone || selected.size === 0){
+    errorMsg.textContent = 'من فضلك اكمل اسم الطالب، رقم التليفون، واختر مادة واحدة على الأقل';
+    errorMsg.style.display = 'block';
+    return;
   }
-  render();
+  errorMsg.style.display = 'none';
 
-  document.getElementById('confirmBtn').addEventListener('click', () => {
-    const name = document.getElementById('studentName').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const grade = gradeSelect.value;
-    const errorMsg = document.getElementById('errorMsg');
+  const data  = schedules[getKey()];
+  const count = selected.size;
+  const price = priceTable[count] || 0;
+  const subjectNames = currentSubjects.filter(s=>selected.has(s.id)).map(s=>s.name).join('، ');
+  const grade = gradeSelect.value;
+  let gradeLine = `الصف الدراسي: ${grade}`;
+  if(isPrep(grade)) gradeLine += ` (${trackSelect.value})`;
 
-    if (!name || !phone || selected.size === 0) {
-      errorMsg.textContent = 'من فضلك اكمل اسم الطالب، رقم التليفون، واختر مادة واحدة على الأقل';
-      errorMsg.style.display = 'block';
-      return;
-    }
-    errorMsg.style.display = 'none';
+  const scheduleLines = data.days.map(d => `  • ${d.day} (${d.subject}): ${d.time}`).join('\n');
 
-    const count = selected.size;
-    const price = priceTable[count];
-    const subjectNames = subjects
-      .filter(s => selected.has(s.id))
-      .map(s => s.name)
-      .join('، ');
+  const message =
+    `حجز جديد - سنتر العزيز\n` +
+    `اسم الطالب: ${name}\n` +
+    `رقم ولي الأمر: ${phone}\n` +
+    `${gradeLine}\n` +
+    `📅 أول حصة: ${data.firstDay} | الوقت: ${data.firstTime}\n` +
+    `الجدول الأسبوعي:\n${scheduleLines}\n` +
+    `المواد: ${subjectNames}\n` +
+    `عدد المواد: ${count}\n` +
+    `السعر الإجمالي: ${price} جنيه`;
 
-    // تحديد الموعد المناسب ونوع التعليم (لو إعدادي)
-    let gradeLine = `الصف الدراسي: ${grade}`;
-    let data;
-    if (isPrep(grade)) {
-      const track = trackSelect.value;
-      gradeLine += ` (${track})`;
-      data = prepSchedule[grade + '|' + track];
-    } else {
-      data = primarySchedule[grade];
-    }
-
-    const message =
-      `حجز جديد - سنتر العزيز\n` +
-      `اسم الطالب: ${name}\n` +
-      `رقم ولي الأمر: ${phone}\n` +
-      `${gradeLine}\n` +
-      `📅 أول حصة: ${data.firstDay} | الوقت: ${data.firstTime}\n` +
-      `الجدول الأسبوعي: ${data.full}\n` +
-      `المواد: ${subjectNames}\n` +
-      `عدد المواد: ${count}\n` +
-      `السعر الإجمالي: ${price} جنيه`;
-
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
-  });
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,'_blank');
+});
 </script>
-
 </body>
 </html>
